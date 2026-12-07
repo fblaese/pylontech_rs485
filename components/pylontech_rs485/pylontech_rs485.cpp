@@ -148,7 +148,7 @@ PylonRS485_Battery PylonRS485::parseAnalogResponse(std::vector<uint8_t> data) {
     bat.totalCapacity = data[offset+7] << 8 | data[offset+8];
     bat.cycleNumber = data[offset+9] << 8 | data[offset+10];
 
-    ESP_LOGD("PylonRS485", "current: %d mA", bat.current);
+    ESP_LOGD("PylonRS485", "current: %ld mA", bat.current);
     ESP_LOGD("PylonRS485", "voltage: %d mV", bat.voltage);
     ESP_LOGD("PylonRS485", "currCapacity:  %d mAh", bat.currentCapacity);
     ESP_LOGD("PylonRS485", "totalCapacity: %d mAh", bat.totalCapacity);
