@@ -22,8 +22,11 @@ void PylontechSensor::dump_config() {
   LOG_SENSOR("  ", "Voltage Diff", this->voltage_diff_sensor_);
   LOG_SENSOR("  ", "State of Charge", this->soc_sensor_);
   LOG_SENSOR("  ", "MOS Temperature", this->mos_temperature_sensor_);
-  for (size_t i = 0; i < this->cell_voltage_sensors_.size(); i++)
-    LOG_SENSOR("  ", str_sprintf("Cell Voltage %d", i + 1).c_str(), this->cell_voltage_sensors_[i]);
+  for (size_t i = 0; i < this->cell_voltage_sensors_.size(); i++) {
+    char name[20];
+    snprintf(name, sizeof(name), "Cell Voltage %d", static_cast<int>(i + 1));
+    LOG_SENSOR("  ", name, this->cell_voltage_sensors_[i]);
+  }
 }
 
 void PylontechSensor::on_line_read(const std::vector<PylonRS485_Battery> &data) {
